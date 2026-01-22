@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>EMPRENDE CON INVERSIONES F&R</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f4f7;color:#222}
+section{background:#fff;padding:30px;margin:30px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+h2{text-align:center;color:#0a3c6e}
+.hero{height:90vh;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(135deg,#0a2a4a,#0b3c6f);color:#fff;text-align:center}
+.hero h1{font-size:60px;animation:pulse 3s infinite;text-shadow:0 0 25px gold}
+.hero p{animation:bounce 2.5s infinite}
+canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+
+@keyframes bounce{0%,100%{transform:translateY(-10px)}50%{transform:translateY(10px)}}
+@keyframes pulse{0%{opacity:.7}50%{opacity:1}100%{opacity:.7}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{padding:20px;border-radius:12px;background:#f8fafc;text-align:center}
+
+.btn{display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border-radius:50px;text-decoration:none;font-weight:bold;margin-top:20px}
+
+.versiculo{background:#000;color:#f5c97a;padding:15px;border-radius:10px;margin-bottom:10px;cursor:pointer}
+.versiculo p{display:none;color:#fff}
+.versiculo.active p{display:block}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<div class="hero">
+<canvas id="money"></canvas>
+<div>
+<h1>EMPRENDE CON INVERSIONES F&R</h1>
+<p>YO TAMBIÉN VENGO DE UN BARRIO<br>QUE SER POBRE NO TE LIMITE A EMPRENDER</p>
+</div>
+</div>
+
+<!-- TV -->
+<section>
+<h2>📺 TV / EMISORAS</h2>
+<iframe width="100%" height="320" src="https://www.dailymotion.com/embed/video/x80ac48" allowfullscreen></iframe>
+</section>
+
+<!-- VENTAS -->
+<section>
+<h2>🛒 ÁREA DE VENTAS</h2>
+<div class="grid">
+<div class="card">Producto 1</div>
+<div class="card">Producto 2</div>
+<div class="card">Producto 3</div>
+</div>
+</section>
+
+<!-- CALCULADORA -->
+<section>
+<h2>🧮 CALCULADORA DE PRÉSTAMOS</h2>
+<iframe src="https://codepen.io/mariela-samanta/full/pvgJmVM" width="100%" height="400"></iframe>
+</section>
+
+<!-- SERVICIOS -->
+<section>
+<h2>🚀 SERVICIOS</h2>
+<div class="grid">
+<div class="card">Servicios Financieros</div>
+<div class="card">Trabajos Universitarios</div>
+<div class="card">Informática</div>
+<div class="card">Educación Física</div>
+</div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section>
+<h2>QUIÉNES SOMOS</h2>
+<p>Proyecto nacido del barrio, enfocado en educación, disciplina y fe.</p>
+</section>
+
+<section>
+<h2>MISIÓN</h2>
+<p>Guiar a personas a emprender con responsabilidad.</p>
+</section>
+
+<section>
+<h2>VISIÓN</h2>
+<p>Transformar vidas a través del conocimiento.</p>
+</section>
+
+<!-- VERSÍCULOS -->
+<section>
+<h2>📖 VERSÍCULOS EMPRENDEDORES</h2>
+<div class="versiculo"><strong>Filipenses 4:13</strong><p>Todo lo puedo en Cristo.</p></div>
+<div class="versiculo"><strong>Proverbios 10:22</strong><p>La bendición de Jehová enriquece.</p></div>
+<div class="versiculo"><strong>Mateo 6:33</strong><p>Buscad primeramente el reino de Dios.</p></div>
+<div class="versiculo"><strong>Proverbios 21:5</strong><p>Los planes del diligente llevan a la abundancia.</p></div>
+</section>
+
+<!-- LIBRO -->
+<section>
+<h2>📘 LIBRO DE VENTA</h2>
+<p><b>Precio:</b> RD$500 | USD $8.50</p>
+<p>Fracasos, miedos y aprendizajes…</p>
+<a class="btn" href="https://wa.me/18295903007" target="_blank">📲 Enviar comprobante por WhatsApp</a>
+</section>
+
+<!-- CUENTAS -->
+<section>
+<h2>🏦 CUENTAS BANCARIAS</h2>
+<p>Banco Popular – 845091677</p>
+<p>BHD León – 31269020012</p>
+<p>BanReservas – 9600848399</p>
+<p>Adopem – 1023180197</p>
+<p>Asoc. Cibao – 100390101334</p>
+<p>Asoc. La Nacional – 1460897785</p>
+</section>
+
+<footer style="text-align:center;padding:20px;background:#0a3c6e;color:#fff">
+© EMPRENDE CON INVERSIONES F&R
+</footer>
+
+<script>
+document.querySelectorAll('.versiculo').forEach(v=>{
+ v.onclick=()=>v.classList.toggle('active');
+});
+
+const c=document.getElementById("money"),ctx=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+const bills=[50,100,200,500,1000,2000];
+const drops=[...Array(20)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,v:bills[Math.floor(Math.random()*6)]}));
+function rain(){
+ctx.clearRect(0,0,c.width,c.height);
+drops.forEach(d=>{
+ctx.fillStyle="rgba(255,215,0,.6)";
+ctx.fillText("RD$ "+d.v,d.x,d.y);
+d.y+=0.6;if(d.y>c.height)d.y=0;
+});
+requestAnimationFrame(rain);
+}
+rain();
+</script>
+
+</body>
+</html>
